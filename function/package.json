@@ -1,0 +1,14 @@
+{
+  "name": "khazzan-function",
+  "version": "1.0.0",
+  "description": "Khazzan IoT - processes tank telemetry from IoT Hub, stores it in Azure SQL, raises alerts and switches the pump",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "test": "node test/rules.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.6.0",
+    "azure-iothub": "^1.16.5",
+    "mssql": "^11.0.1"
+  }
+}
