@@ -1,0 +1,28 @@
+name: Deploy dashboard
+
+on:
+  push:
+    branches: [main]
+    paths: ['dashboard/**', '.github/workflows/deploy-dashboard.yml']
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        working-directory: dashboard
+        run: npm install --omit=dev
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: web-khazzan-4902-5071
+          package: dashboard
+          publish-profile: ${{ secrets.WEB_PUBLISH_PROFILE }}
