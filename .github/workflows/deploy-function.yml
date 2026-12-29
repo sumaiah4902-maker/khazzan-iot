@@ -1,0 +1,32 @@
+name: Deploy Azure Function
+
+on:
+  push:
+    branches: [main]
+    paths: ['function/**', '.github/workflows/deploy-function.yml']
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies and run unit tests
+        working-directory: function
+        run: |
+          npm install
+          npm test
+          npm prune --omit=dev
+
+      - name: Deploy to Azure Functions
+        uses: Azure/functions-action@v1
+        with:
+          app-name: func-khazzan-4902-5071
+          package: function
+          sku: flexconsumption
+          publish-profile: ${{ secrets.FUNC_PUBLISH_PROFILE }}
