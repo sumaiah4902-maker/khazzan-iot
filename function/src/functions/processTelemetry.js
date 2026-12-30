@@ -60,6 +60,7 @@ app.eventHub('processTelemetry', {
   connection: 'IOTHUB_EVENTHUB_CONNECTION',      // Event Hub-compatible endpoint of the IoT Hub
   eventHubName: '%IOTHUB_EVENTHUB_NAME%',
   consumerGroup: 'func',
+  dataType: 'string',
   cardinality: 'many',
   handler: async (messages, context) => {
     const props = context.triggerMetadata.systemPropertiesArray || [];
