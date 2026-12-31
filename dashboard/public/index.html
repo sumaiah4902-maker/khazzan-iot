@@ -242,7 +242,7 @@
       const r = await fetch('api/pump', { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-dashboard-pin': pin }, body: JSON.stringify({ state }) });
       const j = await r.json();
       if (r.status === 401) { sessionStorage.removeItem('khazzanPin'); $('cmdResult').textContent = '✖ Wrong PIN'; }
-      else if (j.ok) { sessionStorage.setItem('khazzanPin', pin); $('cmdResult').textContent = '✔ Device confirmed: pump ' + j.device.pump + (j.device.running ? ' (running)' : ' (not running – no power?)'); }
+      else if (j.ok) { sessionStorage.setItem('khazzanPin', pin); $('cmdResult').textContent = '✔ Device confirmed: pump ' + j.device.pump + (j.device.running ? ' (running)' : ' (Stopped)'); }
       else { sessionStorage.setItem('khazzanPin', pin); $('cmdResult').textContent = '✖ ' + j.error; }
     } catch (e) { $('cmdResult').textContent = '✖ ' + e.message; }
     $('btnOn').disabled = $('btnOff').disabled = false;
